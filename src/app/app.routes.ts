@@ -1,14 +1,32 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'folder/inbox',
+    redirectTo: '/folder/debt',
     pathMatch: 'full',
   },
   {
-    path: 'folder/:id',
+    path: 'folder',
     loadComponent: () =>
       import('./folder/folder.page').then((m) => m.FolderPage),
+    children: [
+      {
+        path: '',
+        redirectTo: 'inbox',
+        pathMatch: 'full',
+      },
+      {
+        path: 'debt',
+        loadComponent: () =>
+          import('./pages/debt/debt.component').then((m) => m.DebtComponent),
+        canActivate: [AuthGuard],
+      },
+    ],
+  },
+  {
+    path: '**',
+    redirectTo: '/folder/debt',
   },
 ];

@@ -1,0 +1,141 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Débitos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+  @for (debt of debts; track debt; let i = $index) {
+    <ion-item lines="full">
+      <ion-label>
+        <h2>{{ debt.name }}</h2>
+        <h3 style="color: green; font-weight: bold">
+          Valor:
+          {{ debt.price | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+        </h3>
+      </ion-label>
+
+      <ion-buttons slot="end">
+        <ion-button color="primary" fill="outline" (click)="edit(debt)">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button color="danger" fill="outline" (click)="remove(debt.id!)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button color="primary" fill="outline" (click)="openCalculateModal(debt)">
+          <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  }
+
+  <!-- Linha de total fora do loop -->
+  <ion-item lines="full" color="light">
+    <ion-label>
+      <h2>Total das Dívidas</h2>
+    </ion-label>
+    <ion-note slot="end" color="primary">
+      {{ totalDividas | currency: "BRL":"symbol":"1.2-2":"pt-BR" }}
+    </ion-note>
+  </ion-item>
+</ion-list>
+  <ion-modal [isOpen]="isModalOpen" (willDismiss)="onWillDismiss($event)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="cancel()">Cancelar</ion-button>
+          </ion-buttons>
+          <ion-title>{{
+            editingDebt ? "Editar Dívida" : "Nova Dívida"
+          }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="confirm()" [strong]="true"
+              >Confirmar</ion-button
+            >
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <form [formGroup]="debtForm">
+          <ion-item>
+            <ion-label position="stacked">Nome da dívida</ion-label>
+            <ion-input
+              type="text"
+              formControlName="name"
+              placeholder="Digite o nome"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Valor</ion-label>
+            <ion-input
+              type="number"
+              formControlName="price"
+              placeholder="Digite o valor"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Descrição</ion-label>
+            <ion-textarea
+              formControlName="description"
+              placeholder="Digite a descrição"
+            ></ion-textarea>
+          </ion-item>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-modal [isOpen]="isCalculateModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Calcular saldo</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeCalculateModal()">Fechar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <form >
+          <ion-item>
+            <ion-label position="stacked">Valor que deseja usar</ion-label>
+            <ion-input
+              type="number"
+              [formControl]="calculateForm"
+              placeholder="Digite o valor"
+            ></ion-input>
+          </ion-item>
+          <ion-button expand="block" (click)="calcularSaldo()"
+            >Calcular</ion-button
+          >
+        </form>
+
+        @if(resultado !== null) {
+          <div class="ion-padding-top">
+          <h3>
+            Total Dívidas: {{ resultado?.totalDividas | currency: "BRL" }}
+          </h3>
+          <h3>Saldo Restante: {{ resultado?.saldo | currency: "BRL" }}</h3>
+        </div>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addNew()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

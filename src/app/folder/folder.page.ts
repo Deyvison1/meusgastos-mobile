@@ -1,19 +1,68 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent } from '@ionic/angular/standalone';
+import {
+  IonMenu,
+  IonContent,
+  IonList,
+  IonListHeader,
+  IonNote,
+  IonMenuToggle,
+  IonItem,
+  IonIcon,
+  IonLabel,
+  IonRouterOutlet,
+  IonSplitPane,
+} from '@ionic/angular/standalone';
+import {
+  cartOutline,
+  cubeOutline,
+  listOutline,
+  mailOutline,
+  cashOutline
+} from 'ionicons/icons';
+import { addIcons } from 'ionicons';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { KeycloakService } from '../services/keycloak.service';
+
 
 @Component({
   selector: 'app-folder',
   templateUrl: './folder.page.html',
   styleUrls: ['./folder.page.scss'],
-  imports: [IonHeader, IonToolbar, IonButtons, IonMenuButton, IonTitle, IonContent],
+  imports: [
+    IonMenu,
+    IonContent,
+    IonList,
+    IonListHeader,
+    IonMenuToggle,
+    IonItem,
+    IonIcon,
+    IonLabel,
+    IonRouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+  ],
 })
 export class FolderPage implements OnInit {
-  public folder!: string;
-  private activatedRoute = inject(ActivatedRoute);
-  constructor() {}
+  private kc = inject(KeycloakService);
+  public appPages = [
+    { title: 'Debitos', url: '/folder/inbox/debt', icon: cashOutline  },
+  ];
 
-  ngOnInit() {
-    this.folder = this.activatedRoute.snapshot.paramMap.get('id') as string;
+  constructor() {
+    addIcons({ mailOutline, listOutline, cartOutline, cubeOutline, cashOutline });
   }
+
+  ngOnInit(): void {}
+
+  getUsername() {
+    return this.kc.getUsername();
+  }
+
+  isAuthenticated() {
+    return this.kc.isAuthenticated();
+  }
+
+  goToProfile() {}
+
+  logout() {}
 }
