@@ -1,0 +1,180 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Creditos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="content-credits">
+  <!-- FILTRO -->
+  <form [formGroup]="filterForm">
+    <ion-item>
+      <ion-input placeholder="Buscar pelo nome" formControlName="name">
+      </ion-input>
+    </ion-item>
+
+    <ion-item position="stacked">
+      <ion-input
+        placeholder="Buscar pelo preço"
+        type="text"
+        formControlName="price"
+        (ionInput)="formatPriceFilter($event)"
+      >
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="filter()"> Filtrar </ion-button>
+  </form>
+
+  <ion-card>
+    <ion-card-content class="totals">
+      <!-- Dívidas sem pagamentos -->
+      <div class="debt-payment-whithout-payment">
+        <strong>Total das Dívidas</strong>
+        <span class="total-debts">
+          {{ totalCredits | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+        </span>
+      </div>
+
+      <!-- Dívidas com pagamentos (desconto) -->
+      <div class="debt-payment">
+        <strong>Total das DCP</strong>
+        <span class="total-debts-with-payments">
+          {{
+            totalDebtsWithPaymentsInStatusCOMPLETED
+              | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR"
+          }}
+        </span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- LISTA -->
+  <ion-list>
+    @for (credit of credits; track credit.id) {
+      <ion-item lines="full">
+        <ion-label>
+          <h2>{{ credit.name }}</h2>
+
+          <p style="color: green; font-weight: 600">
+            {{ credit.price | currency: "BRL" : "symbol" : "1.2-2" : "pt-BR" }}
+          </p>
+        </ion-label>
+
+        <ion-buttons slot="end">
+          <ion-button color="primary" fill="clear" (click)="edit(credit)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+
+          <ion-button color="danger" fill="clear" (click)="remove(credit.id!)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-item>
+    } @empty {
+      <ion-item lines="none">
+        <ion-label
+          style="
+            text-align: center;
+            width: 100%;
+            color: var(--ion-color-medium);
+          "
+        >
+          Nenhum crédito encontrado
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+
+  <!-- INFINITE SCROLL -->
+  <ion-infinite-scroll (ionInfinite)="getAll($event)">
+    <ion-infinite-scroll-content
+      loadingSpinner="bubbles"
+      loadingText="Carregando mais dívidas..."
+    >
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <!-- MODAL -->
+  <ion-modal [isOpen]="isModalOpen" (willDismiss)="onWillDismiss($event)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-buttons slot="start">
+            <ion-button (click)="cancel()">Cancelar</ion-button>
+          </ion-buttons>
+
+          <ion-title>
+            {{ editingCredit ? "Editar Crédito" : "Novo Crédito" }}
+          </ion-title>
+
+          <ion-buttons slot="end">
+            <ion-button
+              [disabled]="creditForm.invalid"
+              (click)="confirm()"
+              strong="true"
+            >
+              Confirmar
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <form [formGroup]="creditForm">
+          <ion-item>
+            <ion-label position="stacked">Nome do crédito</ion-label>
+            <ion-input formControlName="name"></ion-input>
+
+            @if (
+              creditForm.get("name")?.invalid && creditForm.get("name")?.touched
+            ) {
+              <ion-note color="danger">Nome é obrigatório</ion-note>
+            }
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Valor</ion-label>
+
+            <ion-input
+              type="text"
+              formControlName="price"
+              (ionInput)="formatPrice($event)"
+              onlyNumbers
+            ></ion-input>
+
+            @if (
+              creditForm.get("price")?.errors?.["required"] &&
+              creditForm.get("price")?.touched
+            ) {
+              <ion-note color="danger">Valor é obrigatório</ion-note>
+            }
+
+            @if (
+              creditForm.get("price")?.errors?.["nonZero"] &&
+              creditForm.get("price")?.touched
+            ) {
+              <ion-note color="danger"
+                >Valor deve ser maior que R$ 0,00</ion-note
+              >
+            }
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Descrição</ion-label>
+            <ion-textarea formControlName="description"></ion-textarea>
+          </ion-item>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- BOTÃO ADD -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addNew()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

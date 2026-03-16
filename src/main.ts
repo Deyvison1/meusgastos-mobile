@@ -28,7 +28,6 @@ async function bootstrap() {
 
   try {
     await keycloakService.init();
-    console.log('Keycloak inicializado e autenticado!');
   } catch (err) {
     console.error('Erro ao inicializar Keycloak:', err);
   }

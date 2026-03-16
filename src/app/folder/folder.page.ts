@@ -17,12 +17,12 @@ import {
   cubeOutline,
   listOutline,
   mailOutline,
-  cashOutline
+  cashOutline,
+  listCircleOutline
 } from 'ionicons/icons';
 import { addIcons } from 'ionicons';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { KeycloakService } from '../services/keycloak.service';
-
 
 @Component({
   selector: 'app-folder',
@@ -45,11 +45,19 @@ import { KeycloakService } from '../services/keycloak.service';
 export class FolderPage implements OnInit {
   private kc = inject(KeycloakService);
   public appPages = [
-    { title: 'Debitos', url: '/folder/inbox/debt', icon: cashOutline  },
+    { title: 'Debitos', url: '/folder/debt', icon: cashOutline },
+    { title: 'Créditos', url: '/folder/credit', icon: cashOutline }
   ];
 
   constructor() {
-    addIcons({ mailOutline, listOutline, cartOutline, cubeOutline, cashOutline });
+    addIcons({
+      mailOutline,
+      listOutline,
+      cartOutline,
+      cubeOutline,
+      cashOutline,
+      listCircleOutline
+    });
   }
 
   ngOnInit(): void {}

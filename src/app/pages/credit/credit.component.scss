@@ -1,0 +1,42 @@
+.content-debts {
+  --padding-bottom: 70px;
+}
+
+.debt-payment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #e0f7fa;
+}
+
+.debt-payment-whithout-payment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #ffe5e5;
+}
+
+.total-debts-with-payments {
+  color: #00796b;
+  font-weight: bold;
+}
+
+.total-debts {
+  color: #e53935;
+  font-weight: bold;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price {
+  color: green;
+  font-weight: 600;
+}

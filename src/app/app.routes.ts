@@ -13,16 +13,19 @@ export const routes: Routes = [
       import('./folder/folder.page').then((m) => m.FolderPage),
     children: [
       {
-        path: '',
-        redirectTo: 'inbox',
-        pathMatch: 'full',
-      },
-      {
         path: 'debt',
         loadComponent: () =>
           import('./pages/debt/debt.component').then((m) => m.DebtComponent),
         canActivate: [AuthGuard],
       },
+      {
+        path: 'credit',
+        loadComponent: () =>
+          import('./pages/credit/credit.component').then(
+            (m) => m.CreditComponent,
+          ),
+        canActivate: [AuthGuard],
+      }
     ],
   },
   {
