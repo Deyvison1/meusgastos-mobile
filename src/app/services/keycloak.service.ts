@@ -1,12 +1,9 @@
 import { Injectable } from '@angular/core';
 import Keycloak, { KeycloakInstance, KeycloakInitOptions } from 'keycloak-js';
 import { MyTokenParsed } from '../dtos/my-token-parsed.dto';
+import { environment } from 'src/environments/environment.prod';
 
-const KEYCLOAK_CONFIG = {
-  url: 'http://localhost:8080/',
-  realm: 'MY_KEYCLOAK',
-  clientId: 'MEUS_GASTOS_MOBILE',
-};
+const KEYCLOAK_CONFIG = environment.KEYCLOAK_CONFIG;
 
 @Injectable({
   providedIn: 'root',
